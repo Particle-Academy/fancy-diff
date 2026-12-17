@@ -328,7 +328,7 @@ export const FancyDiff = forwardRef<FancyDiffHandle, FancyDiffProps>(
     const renderGutterCell = (args: GutterRenderArgs): ReactNode => {
       if (renderGutter) return renderGutter(args);
       return (
-        <span className="select-none tabular-nums text-zinc-400 dark:text-zinc-500 text-[11px] pr-2 text-right inline-block min-w-[2.5rem]">
+        <span className="select-none tabular-nums text-[color:var(--fancy-text-faint,var(--color-zinc-400))] dark:text-[color:var(--fancy-text-faint-dark,var(--color-zinc-500))] text-[11px] pr-2 text-right inline-block min-w-[2.5rem]">
           {args.side === "after"
             ? args.afterLineNo ?? ""
             : args.beforeLineNo ?? args.afterLineNo ?? ""}
@@ -341,7 +341,7 @@ export const FancyDiff = forwardRef<FancyDiffHandle, FancyDiffProps>(
         variant="outlined"
         padding="none"
         className={cx(
-          "fancy-diff overflow-hidden font-mono text-[13px] text-zinc-800 dark:text-zinc-100",
+          "fancy-diff overflow-hidden font-mono text-[13px] text-[color:var(--fancy-p-neutral-800,var(--color-zinc-800))] dark:text-[color:var(--fancy-text-dark,var(--color-zinc-100))]",
           isDark && "dark",
           className,
         )}
@@ -409,8 +409,8 @@ function FileBlock({
       {label && (
         // The file's heading row: inside the rowgroup, so it must be a row.
         <div role="row" data-fancy-diff-file-label="">
-        <div role="rowheader" className="flex items-center gap-2 px-3 py-1.5 bg-zinc-50 dark:bg-zinc-800/60 border-b border-zinc-200 dark:border-zinc-700 text-xs">
-          <span className="font-semibold text-zinc-700 dark:text-zinc-300">{label}</span>
+        <div role="rowheader" className="flex items-center gap-2 px-3 py-1.5 bg-[color:var(--fancy-p-neutral-50,var(--color-zinc-50))] dark:bg-[color:var(--fancy-p-neutral-800,var(--color-zinc-800))]/60 border-b border-[color:var(--fancy-border,var(--color-zinc-200))] dark:border-[color:var(--fancy-border-dark,var(--color-zinc-700))] text-xs">
+          <span className="font-semibold text-[color:var(--fancy-text-soft,var(--color-zinc-700))] dark:text-[color:var(--fancy-text-soft-dark,var(--color-zinc-300))]">{label}</span>
           {diff.file?.partial && (
             <Badge color="amber" variant="soft" size="sm" title="Unified diff: only changed hunks + context are present">
               partial
@@ -467,10 +467,10 @@ interface HunkRowProps {
 }
 
 const sideBg: Record<string, string> = {
-  add: "bg-emerald-50 dark:bg-emerald-500/10",
+  add: "bg-[color:var(--fancy-p-success-50,var(--color-emerald-50))] dark:bg-[color:var(--fancy-p-success-500,var(--color-emerald-500))]/10",
   remove: "bg-rose-50 dark:bg-rose-500/10",
   replaceBefore: "bg-rose-50 dark:bg-rose-500/10",
-  replaceAfter: "bg-emerald-50 dark:bg-emerald-500/10",
+  replaceAfter: "bg-[color:var(--fancy-p-success-50,var(--color-emerald-50))] dark:bg-[color:var(--fancy-p-success-500,var(--color-emerald-500))]/10",
 };
 
 function HunkRow({
@@ -497,13 +497,13 @@ function HunkRow({
         dimmed && "opacity-50",
         isChange && "border-l-2",
         // review: the left border tracks acceptance status.
-        interactive && isChange && status === "accepted" && "border-emerald-400",
+        interactive && isChange && status === "accepted" && "border-[color:var(--fancy-p-success-400,var(--color-emerald-400))]",
         interactive && isChange && status === "rejected" && "border-rose-300",
-        interactive && isChange && status === "pending" && "border-amber-300",
+        interactive && isChange && status === "pending" && "border-[color:var(--fancy-p-warning-300,var(--color-amber-300))]",
         // compare: no acceptance — the border marks the change *type* instead.
-        !interactive && hunk.type === "add" && "border-emerald-400",
+        !interactive && hunk.type === "add" && "border-[color:var(--fancy-p-success-400,var(--color-emerald-400))]",
         !interactive && hunk.type === "remove" && "border-rose-300",
-        !interactive && hunk.type === "replace" && "border-amber-300",
+        !interactive && hunk.type === "replace" && "border-[color:var(--fancy-p-warning-300,var(--color-amber-300))]",
         !isChange && "border-l-2 border-transparent",
       )}
     >
@@ -584,7 +584,7 @@ function SplitSimple({
             <div
               role="cell"
               className={cx(
-                "flex items-start gap-1 px-2 py-0.5 min-h-[1.4em] border-r border-zinc-100 dark:border-zinc-800",
+                "flex items-start gap-1 px-2 py-0.5 min-h-[1.4em] border-r border-[color:var(--fancy-p-neutral-100,var(--color-zinc-100))] dark:border-[color:var(--fancy-p-neutral-800,var(--color-zinc-800))]",
                 line.side === "before" && sideBg.remove,
               )}
             >
@@ -600,7 +600,7 @@ function SplitSimple({
               )}
             >
               {showGutter && renderGutterCell(gutterArgs("after", undefined, line.afterLineNo))}
-              {line.side === "after" && <span className="text-emerald-500 select-none">+</span>}
+              {line.side === "after" && <span className="text-[color:var(--fancy-p-success-500,var(--color-emerald-500))] select-none">+</span>}
               <span>{rightFilled ? rightText : ""}</span>
             </div>
           </div>
@@ -636,7 +636,7 @@ function SplitReplace({
             <div
               role="cell"
               className={cx(
-                "flex items-start gap-1 px-2 py-0.5 min-h-[1.4em] border-r border-zinc-100 dark:border-zinc-800",
+                "flex items-start gap-1 px-2 py-0.5 min-h-[1.4em] border-r border-[color:var(--fancy-p-neutral-100,var(--color-zinc-100))] dark:border-[color:var(--fancy-p-neutral-800,var(--color-zinc-800))]",
                 b && sideBg.replaceBefore,
               )}
             >
@@ -652,7 +652,7 @@ function SplitReplace({
               )}
             >
               {showGutter && renderGutterCell(gutterArgs("after", undefined, a?.afterLineNo))}
-              {a && <span className="text-emerald-500 select-none">+</span>}
+              {a && <span className="text-[color:var(--fancy-p-success-500,var(--color-emerald-500))] select-none">+</span>}
               <span>{a ? (seg ? renderSegments(seg.after, "add") : a.text) : ""}</span>
             </div>
           </div>
@@ -712,7 +712,7 @@ function Inline({
               className={cx(
                 "select-none w-3",
                 sign === "-" && "text-rose-500",
-                sign === "+" && "text-emerald-500",
+                sign === "+" && "text-[color:var(--fancy-p-success-500,var(--color-emerald-500))]",
               )}
             >
               {sign}
@@ -732,7 +732,7 @@ function renderSegments(segments: DiffSegment[], emphasis: "add" | "remove"): Re
     if (s.op === "equal") return <span key={i}>{s.text}</span>;
     const cls =
       emphasis === "add"
-        ? "bg-emerald-200/70 dark:bg-emerald-400/25 rounded-sm"
+        ? "bg-[color:var(--fancy-p-success-200,var(--color-emerald-200))]/70 dark:bg-[color:var(--fancy-p-success-400,var(--color-emerald-400))]/25 rounded-sm"
         : "bg-rose-200/70 dark:bg-rose-400/25 rounded-sm";
     return (
       <span key={i} className={cls} data-fancy-diff-seg={s.op}>
