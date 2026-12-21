@@ -39,9 +39,9 @@ export interface FancyDiffHandle {
 }
 
 const statusBadge: Record<AcceptanceStatus, { color: string; label: string }> = {
-  accepted: { color: "emerald", label: "accepted" },
-  rejected: { color: "rose", label: "rejected" },
-  pending: { color: "amber", label: "pending" },
+  accepted: { color: "success", label: "accepted" },
+  rejected: { color: "danger", label: "rejected" },
+  pending: { color: "warning", label: "pending" },
 };
 
 function cx(...parts: (string | false | undefined | null)[]): string {
@@ -270,10 +270,10 @@ export const FancyDiff = forwardRef<FancyDiffHandle, FancyDiffProps>(
         </Badge>
         {interactive && (
           <>
-            <Badge color="emerald" variant="soft" size="sm">
+            <Badge color="success" variant="soft" size="sm">
               {counts.accepted} accepted
             </Badge>
-            <Badge color="amber" variant="soft" size="sm">
+            <Badge color="warning" variant="soft" size="sm">
               {counts.pending} pending
             </Badge>
           </>
@@ -412,7 +412,7 @@ function FileBlock({
         <div role="rowheader" className="flex items-center gap-2 px-3 py-1.5 bg-[color:var(--fancy-p-neutral-50,var(--color-zinc-50))] dark:bg-[color:var(--fancy-p-neutral-800,var(--color-zinc-800))]/60 border-b border-[color:var(--fancy-border,var(--color-zinc-200))] dark:border-[color:var(--fancy-border-dark,var(--color-zinc-700))] text-xs">
           <span className="font-semibold text-[color:var(--fancy-text-soft,var(--color-zinc-700))] dark:text-[color:var(--fancy-text-soft-dark,var(--color-zinc-300))]">{label}</span>
           {diff.file?.partial && (
-            <Badge color="amber" variant="soft" size="sm" title="Unified diff: only changed hunks + context are present">
+            <Badge color="warning" variant="soft" size="sm" title="Unified diff: only changed hunks + context are present">
               partial
             </Badge>
           )}
@@ -530,7 +530,7 @@ function HunkRow({
             size="xs"
             variant="circle"
             icon="check"
-            color={status === "accepted" ? "emerald" : undefined}
+            color={status === "accepted" ? "success" : undefined}
             checked={status === "accepted"}
             aria-label={pendingMode ? "Propose accept" : "Accept change"}
             title={pendingMode ? "Propose accept" : "Accept change"}
