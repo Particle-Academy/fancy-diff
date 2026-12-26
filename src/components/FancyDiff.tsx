@@ -265,7 +265,7 @@ export const FancyDiff = forwardRef<FancyDiffHandle, FancyDiffProps>(
         aria-label="Diff actions"
         className="flex items-center gap-2 flex-wrap px-3 py-2"
       >
-        <Badge color="zinc" variant="soft" size="sm">
+        <Badge variant="soft" size="sm" className={neutralBadge}>
           {counts.total} change{counts.total === 1 ? "" : "s"}
         </Badge>
         {interactive && (
@@ -466,10 +466,19 @@ interface HunkRowProps {
   reject: () => void;
 }
 
+/**
+ * react-fancy's soft Badge has no neutral intent: without a `color` it paints
+ * fixed zinc classes. These are the same colours, read through the kit's tokens.
+ */
+const neutralBadge =
+  "bg-[color:var(--fancy-surface-muted,var(--color-zinc-100))] text-[color:var(--fancy-text-soft,var(--color-zinc-700))] dark:bg-[color:var(--fancy-p-neutral-900,var(--color-zinc-900))]/30 dark:text-[color:var(--fancy-text-soft-dark,var(--color-zinc-300))]";
+
+// Removed lines have always been rose, which has no token scale of its own. They
+// read the danger scale and keep the exact rose as the fallback.
 const sideBg: Record<string, string> = {
   add: "bg-[color:var(--fancy-p-success-50,var(--color-emerald-50))] dark:bg-[color:var(--fancy-p-success-500,var(--color-emerald-500))]/10",
-  remove: "bg-rose-50 dark:bg-rose-500/10",
-  replaceBefore: "bg-rose-50 dark:bg-rose-500/10",
+  remove: "bg-[color:var(--fancy-p-danger-50,var(--color-rose-50))] dark:bg-[color:var(--fancy-p-danger-500,var(--color-rose-500))]/10",
+  replaceBefore: "bg-[color:var(--fancy-p-danger-50,var(--color-rose-50))] dark:bg-[color:var(--fancy-p-danger-500,var(--color-rose-500))]/10",
   replaceAfter: "bg-[color:var(--fancy-p-success-50,var(--color-emerald-50))] dark:bg-[color:var(--fancy-p-success-500,var(--color-emerald-500))]/10",
 };
 
@@ -498,11 +507,11 @@ function HunkRow({
         isChange && "border-l-2",
         // review: the left border tracks acceptance status.
         interactive && isChange && status === "accepted" && "border-[color:var(--fancy-p-success-400,var(--color-emerald-400))]",
-        interactive && isChange && status === "rejected" && "border-rose-300",
+        interactive && isChange && status === "rejected" && "border-[color:var(--fancy-p-danger-300,var(--color-rose-300))]",
         interactive && isChange && status === "pending" && "border-[color:var(--fancy-p-warning-300,var(--color-amber-300))]",
         // compare: no acceptance — the border marks the change *type* instead.
         !interactive && hunk.type === "add" && "border-[color:var(--fancy-p-success-400,var(--color-emerald-400))]",
-        !interactive && hunk.type === "remove" && "border-rose-300",
+        !interactive && hunk.type === "remove" && "border-[color:var(--fancy-p-danger-300,var(--color-rose-300))]",
         !interactive && hunk.type === "replace" && "border-[color:var(--fancy-p-warning-300,var(--color-amber-300))]",
         !isChange && "border-l-2 border-transparent",
       )}
@@ -589,7 +598,7 @@ function SplitSimple({
               )}
             >
               {showGutter && renderGutterCell(gutterArgs("before", line.beforeLineNo))}
-              {line.side === "before" && <span className="text-rose-500 select-none">-</span>}
+              {line.side === "before" && <span className="text-[color:var(--fancy-p-danger-500,var(--color-rose-500))] select-none">-</span>}
               <span>{leftFilled ? leftText : ""}</span>
             </div>
             <div
@@ -641,7 +650,7 @@ function SplitReplace({
               )}
             >
               {showGutter && renderGutterCell(gutterArgs("before", b?.beforeLineNo))}
-              {b && <span className="text-rose-500 select-none">-</span>}
+              {b && <span className="text-[color:var(--fancy-p-danger-500,var(--color-rose-500))] select-none">-</span>}
               <span>{b ? (seg ? renderSegments(seg.before, "remove") : b.text) : ""}</span>
             </div>
             <div
@@ -711,7 +720,7 @@ function Inline({
             <span
               className={cx(
                 "select-none w-3",
-                sign === "-" && "text-rose-500",
+                sign === "-" && "text-[color:var(--fancy-p-danger-500,var(--color-rose-500))]",
                 sign === "+" && "text-[color:var(--fancy-p-success-500,var(--color-emerald-500))]",
               )}
             >
@@ -733,7 +742,7 @@ function renderSegments(segments: DiffSegment[], emphasis: "add" | "remove"): Re
     const cls =
       emphasis === "add"
         ? "bg-[color:var(--fancy-p-success-200,var(--color-emerald-200))]/70 dark:bg-[color:var(--fancy-p-success-400,var(--color-emerald-400))]/25 rounded-sm"
-        : "bg-rose-200/70 dark:bg-rose-400/25 rounded-sm";
+        : "bg-[color:var(--fancy-p-danger-200,var(--color-rose-200))]/70 dark:bg-[color:var(--fancy-p-danger-400,var(--color-rose-400))]/25 rounded-sm";
     return (
       <span key={i} className={cls} data-fancy-diff-seg={s.op}>
         {s.text}

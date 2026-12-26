@@ -14,6 +14,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **Removed lines, rejected edges and the change count read the kit's `--fancy-*` tokens.** They were the last fixed colours here, so a theme could restyle added lines but not removed ones. Rose reads the danger scale (`--fancy-p-danger-50`, `-200`, `-300`, `-400`, `-500`) with the same rose as the fallback; the count reads `--fancy-surface-muted` and `--fancy-text-soft` (dark: `--fancy-p-neutral-900` and `--fancy-text-soft-dark`). **What to do:** normally nothing. With no token set every colour is the same. If your app already sets these tokens, look at a diff once after upgrading.
+
 ## [0.7.0] - 2026-12-21
 
 ### Security
