@@ -42,7 +42,7 @@
   },
   "peerDependencies": {
     "@particle-academy/fancy-auto-common": ">=0.1.0",
-    "@particle-academy/react-fancy": ">=6.33.0 <7.0.0",
+    "@particle-academy/react-fancy": ">=6.34.0 <7.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
@@ -52,7 +52,7 @@
     }
   },
   "devDependencies": {
-    "@particle-academy/react-fancy": "^6.33.0",
+    "@particle-academy/react-fancy": "^6.34.0",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
     "eslint": "^10.8.0",

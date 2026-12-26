@@ -14,6 +14,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **BREAKING: requires react-fancy 6.34.0 or newer.** Upgrade the host's peer
+  to use its shared theme-aware neutral Badge styles.
+
+### Removed
+
+- Redundant local neutral badge color overrides. The shared Badge renders the
+  same colors in light and dark, including custom theme tokens.
+
 ## [0.8.0] - 2026-12-26
 
 ### Changed

@@ -265,7 +265,7 @@ export const FancyDiff = forwardRef<FancyDiffHandle, FancyDiffProps>(
         aria-label="Diff actions"
         className="flex items-center gap-2 flex-wrap px-3 py-2"
       >
-        <Badge variant="soft" size="sm" className={neutralBadge}>
+        <Badge variant="soft" size="sm">
           {counts.total} change{counts.total === 1 ? "" : "s"}
         </Badge>
         {interactive && (
@@ -466,12 +466,6 @@ interface HunkRowProps {
   reject: () => void;
 }
 
-/**
- * react-fancy's soft Badge has no neutral intent: without a `color` it paints
- * fixed zinc classes. These are the same colours, read through the kit's tokens.
- */
-const neutralBadge =
-  "bg-[color:var(--fancy-surface-muted,var(--color-zinc-100))] text-[color:var(--fancy-text-soft,var(--color-zinc-700))] dark:bg-[color:var(--fancy-p-neutral-900,var(--color-zinc-900))]/30 dark:text-[color:var(--fancy-text-soft-dark,var(--color-zinc-300))]";
 
 // Removed lines have always been rose, which has no token scale of its own. They
 // read the danger scale and keep the exact rose as the fallback.
