@@ -1,11 +1,5 @@
 # @particle-academy/fancy-diff
 
-Large alignments use one configurable `maxLcsCells` budget (default 256,000,000)
-across every line/word region and patch file. Set it as a `FancyDiff` prop or in
-the re-exported core function's options. Over-budget results have `coarse: true`
-and group the changed middle into a replacement; accepting/rejecting remains
-exact. Under-budget hunk IDs and output are unchanged.
-
 [![Fancified](art/fancified.svg)](https://particle.academy)
 
 Client-side React UI for **side-by-side document diffs** with per-hunk
@@ -214,3 +208,11 @@ MIT
 ## ⭐ Star Fancy Dev Kit
 
 If this package is useful to you, a quick ⭐ on the repo really helps us build a better kit. Thank you!
+
+## Limits
+
+Large alignments use one configurable `maxLcsCells` budget (default 256,000,000)
+across every line/word region and patch file. Set it as a `FancyDiff` prop or in
+the re-exported core function's options. Over-budget results have `coarse: true`
+and group the changed middle into a replacement; accepting/rejecting remains
+exact. Under-budget hunk IDs and output are unchanged.

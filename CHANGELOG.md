@@ -14,6 +14,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.9.1] - 2027-01-01
+
 ### Security
 
 - Large comparisons now use the shared core's bounded alignment, including
