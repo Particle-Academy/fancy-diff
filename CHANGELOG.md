@@ -14,6 +14,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.3] - 2027-01-01
+
+### Security
+
+- Security patch for the supported kit 0.4 line: require a core with bounded diff
+  work and let the app pass `maxLcsCells` through the viewer. Large comparisons
+  still open, with reversible coarser changes when the budget is reached.
+  **Consumer action:** upgrade this package and refresh the core in your lockfile
+  to a fixed version (0.2.1 on this line, or 0.5.2 and newer on the current line).
+  Ordinary diff output and hunk ids are unchanged.
+
 ## [0.3.2] — 2026-07-28
 
 ### Fixed

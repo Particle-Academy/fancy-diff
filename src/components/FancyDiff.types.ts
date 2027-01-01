@@ -106,6 +106,8 @@ export interface FancyDiffProps {
   renderGutter?: (args: GutterRenderArgs) => ReactNode;
   /** Custom intra-line tokenizer for word/char segment highlighting. */
   tokenizer?: WordTokenizer;
+  /** Whole-call alignment budget. Default 256,000,000. */
+  maxLcsCells?: number;
 
   /** Actor metadata stamped onto emitted activity (agent vs human). */
   actor?: DiffActor;

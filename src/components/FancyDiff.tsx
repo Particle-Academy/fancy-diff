@@ -116,6 +116,7 @@ export const FancyDiff = forwardRef<FancyDiffHandle, FancyDiffProps>(
       renderToolbar,
       renderGutter,
       tokenizer,
+      maxLcsCells,
       actor,
       activity,
       showToolbar = true,
@@ -137,8 +138,8 @@ export const FancyDiff = forwardRef<FancyDiffHandle, FancyDiffProps>(
 
     // Resolve source -> diffs. Memoized on identity of source + tokenizer.
     const diffs = useMemo(
-      () => resolveSource(source, { tokenizer }),
-      [source, tokenizer],
+      () => resolveSource(source, { tokenizer, maxLcsCells }),
+      [source, tokenizer, maxLcsCells],
     );
 
     // Controlled / uncontrolled acceptance state.
