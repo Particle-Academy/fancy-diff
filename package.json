@@ -34,7 +34,7 @@
     "build": "tsup",
     "dev": "tsup --watch",
     "lint": "tsc --noEmit && eslint .",
-    "test": "node --import tsx --test test/*.test.ts",
+    "test": "node --import tsx --test test/*.test.ts test/*.test.tsx",
     "clean": "rm -rf dist",
     "prepublishOnly": "tsup"
   },
