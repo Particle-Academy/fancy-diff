@@ -3,6 +3,13 @@
 A Human+ document diff with per-hunk accept/reject. Agents propose changes,
 humans confirm them, and the merged document falls out of the acceptance state.
 
+`maxLcsCells?: number` configures the shared alignment budget (default
+256,000,000). It applies to every region and file in one source resolution.
+Over-budget regions become coarser changes, marked `coarse: true`, while
+accept/reject still reproduces either original exactly. Prebuilt diffs are
+unchanged. The budget does not limit a custom tokenizer or linear input/output
+work. Changing the prop recomputes the source.
+
 ## Import
 
 ```tsx

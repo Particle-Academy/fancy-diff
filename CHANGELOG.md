@@ -14,6 +14,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Security
+
+- Large comparisons now use the shared core's bounded alignment, including
+  every word region and file in a patch. The viewer forwards `maxLcsCells`
+  (default 256,000,000) and requires fancy-file-commons 0.5.2 or newer. Beyond
+  the budget, changes are grouped more coarsely and marked `coarse: true`;
+  accept and reject still recover the exact original texts. Upgrade when
+  comparing text from others. **Consumer action:** none; apps needing a
+  different alignment budget can set the prop or the core function's option.
+
 ## [0.9.0] - 2026-12-26
 
 ### Changed

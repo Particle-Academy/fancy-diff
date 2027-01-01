@@ -6,6 +6,15 @@ is, is in [README.md](./README.md). Notes for working ON this repo's code are in
 
 ## Install
 
+The viewer and re-exported diff functions share one `maxLcsCells` alignment
+budget per call (default 256,000,000). Set the prop on `FancyDiff`, or the option
+on a core function. Every line/word region and unified-patch file spends that
+same budget. Larger alignments keep common ends and show the whole changed
+middle as a replacement; `coarse: true` marks affected diffs or segment pairs.
+Accepting or rejecting still reproduces either original exactly. Work within
+the budget, including hunk IDs, is unchanged. Prebuilt diffs are passed through
+as before. This bounds alignment, not the input/output size or a host tokenizer.
+
 ```bash
 npm i @particle-academy/fancy-diff
 # peers:
